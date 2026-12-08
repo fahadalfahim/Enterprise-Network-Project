@@ -1,0 +1,50 @@
+! =====================================================================
+! Branch2-Router (Cisco 2911 + HWIC-2T in Slot 3)
+! Enterprise Network Design - CSE 318 Computer Networks Laboratory
+! =====================================================================
+
+enable
+configure terminal
+
+! --- Basic Router Setup & Security ---
+hostname Branch2-Router
+enable secret class123
+service password-encryption
+banner motd #Unauthorized access is prohibited!#
+
+line console 0
+ password cisco123
+ login
+ logging synchronous
+ exit
+
+line vty 0 4
+ password cisco123
+ login
+ exit
+
+! --- Interface Configuration ---
+interface GigabitEthernet0/0
+ description Branch2 LAN
+ ip address 172.16.1.41 255.255.255.248
+ no shutdown
+ exit
+
+interface Serial0/3/0
+ description WAN to HQ
+ ip address 172.16.1.54 255.255.255.252
+ no shutdown
+ exit
+
+! --- Default Static Route ---
+ip route 0.0.0.0 0.0.0.0 172.16.1.53
+
+! --- Dynamic Routing Configuration (OSPFv2 Area 0) ---
+router ospf 1
+ router-id 3.3.3.3
+ network 172.16.1.40 0.0.0.7 area 0
+ network 172.16.1.52 0.0.0.3 area 0
+ exit
+
+end
+copy running-config startup-config

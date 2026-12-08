@@ -1,0 +1,12 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office temporary lock files
+~$*.docx
+~$*.doc
+
+# Packet Tracer / editor backups
+*.bak
+*.tmp
