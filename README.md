@@ -5,7 +5,7 @@ A complete multi-branch enterprise network designed, configured, and verified in
 | Project Metadata | Details |
 | :--- | :--- |
 | **Course** | CSE 318: Computer Networks Laboratory |
-| **Author** | Fahad Al Fahim (Student ID: `241131038`, Batch: `241`, B.Sc. in CSE) |
+| **Author** | Fahad Al Fahim . B.Sc. in CSE) |
 | **Submitted To** | Mostofa Kamal Sagor, Lecturer, Department of CSE |
 | **Submission Date** | December 6, 2026 |
 | **Simulator** | Cisco Packet Tracer 9.0 |
